@@ -1,0 +1,119 @@
+:root {
+  --bg-color: #f5f5f5;
+  --text-color: #333;
+  --card-bg: #fff;
+  --card-shadow: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] {
+  --bg-color: #121212;
+  --text-color: #f5f5f5;
+  --card-bg: #1e1e1e;
+  --card-shadow: rgba(0, 0, 0, 0.5);
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding: 2rem;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px var(--card-shadow);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.gallery {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.card {
+  background-color: var(--card-bg);
+  border-radius: 10px;
+  overflow: hidden;
+  width: 300px;
+  box-shadow: 0 4px 15px var(--card-shadow);
+  transition: transform 0.3s, box-shadow 0.3s, opacity 0.5s;
+  opacity: 0;
+  animation: fadeIn 1s forwards;
+}
+
+.card:nth-child(1) { animation-delay: 0.2s; }
+.card:nth-child(2) { animation-delay: 0.4s; }
+.card:nth-child(3) { animation-delay: 0.6s; }
+
+.card img {
+  width: 100%;
+  display: block;
+  transition: transform 0.3s;
+}
+
+
+/* Effet carte 1 : translation et ombre accentuée */
+.card:nth-child(1):hover {
+  transform: translateY(-15px) scale(1.03);
+  box-shadow: 0 16px 32px var(--card-shadow);
+}
+.card:nth-child(1):hover img {
+  filter: brightness(1.1) contrast(1.1);
+  transform: scale(1.08) rotate(-2deg);
+}
+
+/* Effet carte 2 : rotation et bordure colorée */
+.card:nth-child(2):hover {
+  transform: rotate(2deg) scale(1.04);
+  box-shadow: 0 8px 30px 0 rgba(0, 150, 255, 0.2);
+  border: 2px solid #0096ff;
+}
+.card:nth-child(2):hover img {
+  filter: grayscale(0.2) drop-shadow(0 0 8px #0096ff44);
+  transform: scale(1.04);
+}
+
+/* Effet carte 3 : zoom et effet flou sur l'image */
+.card:nth-child(3):hover {
+  transform: scale(1.07) skewY(-2deg);
+  box-shadow: 0 12px 40px 0 rgba(255, 140, 0, 0.18);
+}
+.card:nth-child(3):hover img {
+  filter: blur(1px) brightness(1.15);
+  transform: scale(1.1);
+}
+
+.card-content {
+  padding: 1rem;
+  text-align: center;
+}
+
+.card-content h2 {
+  margin: 0.5rem 0;
+}
+
+.card-content p {
+  font-size: 0.9rem;
+  color: var(--text-color);
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
